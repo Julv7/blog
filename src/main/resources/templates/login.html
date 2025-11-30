@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<meta name="referrer" content="no-referrer" />
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>登陆界面</title>
+    <!-- 最新版本的 Bootstrap 核心 CSS 文件 -->
+    <link rel="stylesheet" href="css/bootstrap.min.css"/>
+    <!-- 可选的 Bootstrap 主题文件（一般不用引入） -->
+    <link rel="stylesheet" href="css/bootstrap-theme.min.css">
+    <link href="css/signin.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <form class="form-signin" action="/logincheck" method="post">
+        <h2 class="form-signin-heading">Please sign in</h2>
+        <label for="username" class="sr-only">Username</label>
+        <input type="username" id="username" name="username" class="form-control" placeholder="Username" required autofocus>
+        <label for="password" class="sr-only">Password</label>
+        <input type="password" id="password" name="password" class="form-control" placeholder="Password" required>
+        <div class="checkbox">
+            <label>
+                <input type="checkbox" class="register" value="remember-me"> Remember me
+            </label>
+        </div>
+        <button class="btn btn-lg btn-primary btn-block" type="submit">登录</button>
+        <span>
+  <a href="/register" class="register">重新注册一个用户</a>
+</span>      </form>
+</div> <!-- /container -->
+<script src="https://cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+<!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+<script src="js/bootstrap.min.js"></script>
+</body>
+</html>
+
+<style>
+    .register {
+        color: #007bff; /* 设置字体颜色为白色 */
+        /*background-color: #007bff; !* 设置背景色为蓝色 *!*/
+        /*padding: 10px 15px; !* 添加内边距 *!*/
+        /*text-decoration: none; !* 去掉下划线 *!*/
+        /*border-radius: 5px; !* 添加圆角 *!*/
+        /*transition: background-color 0.3s; !* 添加过渡效果 *!*/
+    }
+
+    /*.register:hover {*/
+    /*    background-color: #0056b3; !* 鼠标悬停时的背景色 *!*/
+    /*}*/
+</style>
