@@ -35,29 +35,33 @@ public class indexController {
                         @RequestParam(name = "size", defaultValue = "10") int size) {
         //查找cookies，观察是否有token存在
         Cookie[] cookies = request.getCookies();
-        if (cookies == null) {
-            return "login";
-        }
         User user = null;
-        for (Cookie cookie : cookies) {
-            if (cookie.getName().equals("token")) {
-                String token = cookie.getValue();
-                user = userMapper.findBytoken(token);
-                if (user != null) {
-                    request.getSession().setAttribute("user", user);
-                    //获取未读的消息数量
-                    int unreadnum=notificationMapper.getunreadcount(user.getId());
-                    request.getSession().setAttribute("unreadnum",unreadnum);
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if (cookie.getName().equals("token")) {
+                    String token = cookie.getValue();
+                    user = userMapper.findBytoken(token);
+                    if (user != null) {
+                        request.getSession().setAttribute("user", user);
+                        //获取未读的消息数量
+                        int unreadnum = notificationMapper.getunreadcount(user.getId());
+                        request.getSession().setAttribute("unreadnum", unreadnum);
+                    }
+                    break;
                 }
-                break;
             }
         }
+        // 如果没有登录，重定向到登录页
+        if (user == null) {
+            return "redirect:/login";
+        }
+        
         PageDto pagination = questionService.list(page, size);
         model.addAttribute("pagination", pagination);
 
-        //获取阅读量最高的十篇帖子
-        List<Question> questions= questionService.gettopten();
-        model.addAttribute("topquestion",questions);
+        //获取阅读量最高的十篇帖子（只显示未隐藏的）
+        List<Question> questions = questionService.gettopten();
+        model.addAttribute("topquestion", questions);
         return "index";
     }
 

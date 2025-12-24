@@ -2,7 +2,8 @@ package com.sdxb.blog.enums;
 
 public enum notificationEnum {
     NOTIFICATION_COMMENT(1,"回复了评论"),
-    NOTIFICATION_QUESTION(2,"回复了帖子");
+    NOTIFICATION_QUESTION(2,"回复了帖子"),
+    NOTIFICATION_HIDDEN(3,"您的帖子被隐藏");
     private int type;
     private String name;
     notificationEnum(int type, String name){

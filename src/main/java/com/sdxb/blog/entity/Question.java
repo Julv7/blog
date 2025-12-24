@@ -10,6 +10,8 @@ public class Question {
     private int like_count;
     private String tag;
     private long createtime;
+    private int hidden; // 是否隐藏：0-显示，1-隐藏
+    private int featured; // 是否精选：0-否，1-是
 
     public long getCreatetime() {
         return createtime;
@@ -81,5 +83,21 @@ public class Question {
 
     public void setTag(String tag) {
         this.tag = tag;
+    }
+
+    public int getHidden() {
+        return hidden;
+    }
+
+    public void setHidden(int hidden) {
+        this.hidden = hidden;
+    }
+
+    public int getFeatured() {
+        return featured;
+    }
+
+    public void setFeatured(int featured) {
+        this.featured = featured;
     }
 }

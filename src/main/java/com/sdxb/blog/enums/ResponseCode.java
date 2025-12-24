@@ -1,11 +1,5 @@
 package com.sdxb.blog.enums;
 
-/**
- * @author by: Liyu
- * @ClassName: ResponseCode
- * @Description: TODO
- * @Date: 2020/11/26 9:31
- */
 public enum ResponseCode {
 
     // 系统模块

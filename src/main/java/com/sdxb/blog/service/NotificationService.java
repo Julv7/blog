@@ -41,12 +41,20 @@ public class NotificationService {
         //将notification插入到notificationDto中，再将user信息也插入到notificationDto中
         //最后插入到notificationDtoList列表里
         for (Notification notification : notifications) {
-            User user = userMapper.findById(notification.getNotifier());
+            User user = null;
+            // 如果是系统通知（notifier为0），不查找用户
+            if (notification.getNotifier() > 0) {
+                user = userMapper.findById(notification.getNotifier());
+            }
             NotificationDto notificationDto = new NotificationDto();
             BeanUtils.copyProperties(notification, notificationDto);
             notificationDto.setNotifier(user);
             String outercontent;
             if (notification.getType() == notificationEnum.NOTIFICATION_QUESTION.getType()) {
+                outercontent = questionMapper.gettitlebyid(notification.getOuterid());
+                //插入帖子的id
+                notificationDto.setQuestionid(notification.getOuterid());
+            } else if (notification.getType() == notificationEnum.NOTIFICATION_HIDDEN.getType()) {
                 outercontent = questionMapper.gettitlebyid(notification.getOuterid());
                 //插入帖子的id
                 notificationDto.setQuestionid(notification.getOuterid());

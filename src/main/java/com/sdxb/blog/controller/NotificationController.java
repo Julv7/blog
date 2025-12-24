@@ -25,11 +25,11 @@ public class NotificationController {
                                HttpServletRequest request){
         //将通知设置为已读
         notificationMapper.updatestatus(id);
-        //获取type，检验是回复评论还是回复帖子
+        //获取type，检验是回复评论还是回复帖子还是隐藏通知
         int type=notificationMapper.gettypebyid(id);
         int outerid=notificationMapper.getouteridbyid(id);
         int questionid;
-        if(type== notificationEnum.NOTIFICATION_QUESTION.getType()){
+        if(type== notificationEnum.NOTIFICATION_QUESTION.getType() || type== notificationEnum.NOTIFICATION_HIDDEN.getType()){
             questionid=outerid;
         }else {
             questionid=commentMapper.getparentidbyid(id);

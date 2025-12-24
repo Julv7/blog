@@ -6,12 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/**
- * @author by: Liyu
- * @ClassName: WebMvcConfig
- * @Description: TODO
- * @Date: 2021/9/21 17:28
- */
+
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {
     @Autowired

@@ -13,6 +13,8 @@ public class Questiondto {
     private String tag;
     private long createtime;
     private User user;
+    private int hidden; // 是否隐藏：0-显示，1-隐藏
+    private int featured; // 是否精选：0-否，1-是
 
     public int getId() {
         return id;
@@ -92,5 +94,21 @@ public class Questiondto {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public int getHidden() {
+        return hidden;
+    }
+
+    public void setHidden(int hidden) {
+        this.hidden = hidden;
+    }
+
+    public int getFeatured() {
+        return featured;
+    }
+
+    public void setFeatured(int featured) {
+        this.featured = featured;
     }
 }

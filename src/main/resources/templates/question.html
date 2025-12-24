@@ -32,7 +32,7 @@
                 <h2><span th:text="${questionDto.title}"></span></h2>
                 <!--正文-->
                 <span class="common-list">
-                    作者： <span th:text="${questionDto.user.name}"></span> |
+                    作者： <a th:href="@{'/user/'+${questionDto.user.id}}" th:text="${questionDto.user.nickname != null ? questionDto.user.nickname : questionDto.user.name}"></a> |
                     发布时间： <span th:text="${#dates.format(questionDto.createtime,'yyyy-MM-dd HH:mm')}"></span> |
                     阅读数： <span th:text="${questionDto.view_count}"></span>
             </span>
@@ -81,7 +81,7 @@
                     </div>
                     <div class="media-body">
                         <h4 class="media-heading">
-                            <span th:text="${comment.user.name}"/>
+                            <a th:href="@{'/user/'+${comment.user.id}}" th:text="${comment.user.nickname != null ? comment.user.nickname : comment.user.name}"/>
                             <div style="font-size: 15px; margin-top:5px;" th:text="${comment.content}">
                             </div>
                             <!--点赞评论时间-->
@@ -120,7 +120,7 @@
                     </div>
                     <div class="media-body" style="padding-top:10px;">
                         <h4 class="media-heading">
-                            <span th:text="${session.user.name}"/>
+                            <span th:text="${session.user.nickname != null ? session.user.nickname : session.user.name}"/>
                         </h4>
                     </div>
                 </div>
@@ -143,7 +143,7 @@
 <!--                    </div>-->
                     <div class="media-body">
                         <h4 class="media-heading">
-                            <span th:text="${questionDto.user.name}"/>
+                            <a th:href="@{'/user/'+${questionDto.user.id}}" th:text="${questionDto.user.nickname != null ? questionDto.user.nickname : questionDto.user.name}"/>
                         </h4>
                     </div>
                 </div>

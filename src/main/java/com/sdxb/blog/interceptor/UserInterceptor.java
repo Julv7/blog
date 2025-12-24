@@ -12,12 +12,7 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-/**
- * @author by: Liyu
- * @ClassName: UserInterceptor
- * @Description: TODO
- * @Date: 2021/9/21 17:23
- */
+
 @Configuration
 public class UserInterceptor implements HandlerInterceptor {
 

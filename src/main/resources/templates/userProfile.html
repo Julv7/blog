@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<meta name="referrer" content="no-referrer" />
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title th:text="${profileUser.nickname != null ? profileUser.nickname : profileUser.name} + '的个人主页'"></title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/css/index.css"/>
+    <link rel="stylesheet" href="/css/bootstrap-theme.min.css">
+</head>
+<body class="body">
+<!--导入navigation.html，内容是导航框-->
+<div th:insert="~{navigation :: copy}"></div>
+<!--用户信息展示页面-->
+<div class="container-fluid main">
+    <div class="row">
+        <div class="col-lg-9 col-md-12 col-sm-12 col-ss-12">
+            <h2>
+                <span th:text="${profileUser.nickname != null ? profileUser.nickname : profileUser.name}"></span> 的个人主页
+            </h2>
+            <hr>
+            <!--用户信息-->
+            <div class="panel panel-default">
+                <div class="panel-body">
+                    <p><strong>昵称：</strong><span th:text="${profileUser.nickname != null ? profileUser.nickname : profileUser.name}"></span></p>
+                    <p th:if="${profileUser.age != null}"><strong>年龄：</strong><span th:text="${profileUser.age}"></span></p>
+                    <p th:if="${profileUser.email != null}"><strong>邮箱：</strong><span th:text="${profileUser.email}"></span></p>
+                    <p th:if="${profileUser.bio != null && !profileUser.bio.isEmpty()}">
+                        <strong>个人简介：</strong><br>
+                        <span th:text="${profileUser.bio}"></span>
+                    </p>
+                </div>
+            </div>
+            <hr>
+            <!--该用户的帖子列表-->
+            <h3>发布的帖子</h3>
+            <div class="media" th:each="question:${pagination.data}" style="margin-top: 22px">
+                <div class="media-body">
+                    <h4 class="media-heading" style="font-size: 17px;">
+                        <a th:href="@{'/question/'+${question.id}}" th:text="${question.title}"></a>
+                    </h4>
+                    <span class="common-list">
+                        <span th:text="${question.comment_count}"/> 个评论 • 
+                        <span th:text="${question.view_count}"/> 次浏览 • 
+                        <span th:text="${#dates.format(question.createtime,'yyyy-MM-dd')}"></span>
+                    </span>
+                </div>
+            </div>
+            <!--分页-->
+            <nav aria-label="Page navigation" th:if="${pagination.totalpage > 0}">
+                <ul class="pagination">
+                    <li th:if="${pagination.showfirst}">
+                        <a th:href="@{'/user/'+${profileUser.id}(page=1)}">&lt;&lt;</a>
+                    </li>
+                    <li th:if="${pagination.showPre}">
+                        <a th:href="@{'/user/'+${profileUser.id}(page=${pagination.page - 1})}">&lt;</a>
+                    </li>
+                    <li th:each="page:${pagination.pages}" th:class="${pagination.page==page}? 'active' : ''">
+                        <a th:href="@{'/user/'+${profileUser.id}(page=${page})}" th:text="${page}"></a>
+                    </li>
+                    <li th:if="${pagination.shownext}">
+                        <a th:href="@{'/user/'+${profileUser.id}(page=${pagination.page+1})}">&gt;</a>
+                    </li>
+                    <li th:if="${pagination.showlast}">
+                        <a th:href="@{'/user/'+${profileUser.id}(page=${pagination.totalpage})}">&gt;&gt;</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+</body>
+</html>
+

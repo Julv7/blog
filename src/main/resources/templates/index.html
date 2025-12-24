@@ -32,9 +32,12 @@
                     <span style="margin-top: 10px;">
                         <h4 class="media-heading" style="font-size: 17px;">
                         <a th:href="@{'/question/'+${question.id}}" th:text="${question.title}"></a>
+                        <span class="label label-warning" th:if="${question.featured == 1}" style="margin-left: 10px;">精选</span>
                         </h4>
                     </span>
-                    <span class="common-list"><span th:text="${question.comment_count}"/> 个评论 • <span
+                    <span class="common-list">
+                        作者：<a th:href="@{'/user/'+${question.user.id}}" th:text="${question.user.nickname != null ? question.user.nickname : question.user.name}"></a> • 
+                        <span th:text="${question.comment_count}"/> 个评论 • <span
                             th:text="${question.view_count}"/> 次浏览
                         <span th:text="${#dates.format(question.createtime,'yyyy-MM-dd')}" style="float: right;"></span></span>
                 </div>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<meta name="referrer" content="no-referrer" />
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>个人资料</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/css/index.css"/>
+    <link rel="stylesheet" href="/css/bootstrap-theme.min.css">
+</head>
+<body class="body">
+<!--导入导航栏-->
+<div th:insert="~{navigation :: copy}"></div>
+<!--个人资料编辑页面-->
+<div class="container-fluid main">
+    <div class="row">
+        <div class="col-lg-9 col-md-12 col-sm-12 col-ss-12">
+            <h2><span class="glyphicon glyphicon-user" aria-hidden="true"></span> 个人资料</h2>
+            <hr>
+            <form action="/personal/profile/update" method="post">
+                <div class="form-group">
+                    <label for="nickname">昵称 <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="nickname" name="nickname" 
+                           th:value="${user.nickname != null ? user.nickname : user.name}" 
+                           placeholder="请输入昵称" required>
+                    <small class="help-block">昵称将显示在您的帖子和评论中</small>
+                </div>
+                <div class="form-group">
+                    <label for="age">年龄</label>
+                    <input type="number" class="form-control" id="age" name="age" 
+                           th:value="${user.age}" 
+                           placeholder="请输入年龄" min="1" max="150">
+                </div>
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" class="form-control" id="email" name="email" 
+                           th:value="${user.email}" 
+                           placeholder="请输入邮箱地址">
+                </div>
+                <div class="form-group">
+                    <label for="bio">个人简介</label>
+                    <textarea class="form-control" id="bio" name="bio" rows="5" 
+                              placeholder="介绍一下自己吧..." th:text="${user.bio}"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" class="form-control" th:value="${user.name}" disabled>
+                    <small class="help-block">用户名不可修改</small>
+                </div>
+                <button type="submit" class="btn btn-primary">保存修改</button>
+                <a href="/personal/questions" class="btn btn-default">取消</a>
+            </form>
+        </div>
+        <!--右侧导航栏-->
+        <div class="col-lg-3 col-md-12 col-sm-12 col-ss-12">
+            <div class="list-group personal">
+                <a href="/personal/questions" class="list-group-item">
+                    我的帖子
+                </a>
+                <a href="/personal/information" class="list-group-item">
+                    我的消息
+                    <span class="badge" th:text="${session.unreadnum}"></span>
+                </a>
+                <a href="/personal/profile" class="list-group-item active">
+                    个人资料
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+</body>
+</html>
+
